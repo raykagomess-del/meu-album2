@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Para o meu amor❤️</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      text-align: center;
+      margin: 0;
+    }
+
+    h1 {
+      color: white;
+    }
+
+    #contador {
+      color: white;
+      margin-top: -10px;
+    }
+
+    .album {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    .card p {
+      padding: 10px;
+    }
+
+    .modal {
+      display:none;
+      position:fixed;
+      width:100%;
+      height:100%;
+      top:0;
+      background:rgba(0,0,0,0.8);
+      justify-content:center;
+      align-items:center;
+    }
+
+    .modal img {
+      max-width:90%;
+    }
+
+    .tela {
+      position:fixed;
+      width:100%;
+      height:100%;
+      background:#ff7eb3;
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      color:white;
+    }
+
+    .carta {
+      display:none;
+      background:white;
+      margin:20px;
+      padding:20px;
+      border-radius:15px;
+    }
+
+    .coracao {
+      position: fixed;
+      top: -10px;
+      animation: cair 5s linear infinite;
+    }
+
+    @keyframes cair {
+      to {
+        transform: translateY(100vh);
+        opacity: 0;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="tela" id="tela">
+  <h2>Uma surpresa pra você ❤️</h2>
+  <input type="password" id="senha">
+  <button onclick="entrar()">Entrar</button>
+  <p id="status"></p>
+</div>
+
+<h1>Para o meu amor ❤️</h1>
+<h2 id="contador"></h2>
+
+<audio id="musica" loop>
+  <source src="sua-musica.mp3">
+</audio>
+
+<div class="album">
+
+  <div class="card">
+    <img src="foto1.jpg.jpeg" onclick="abrir(this.src)">
+    <p>O meu maior presente é ter você na minha vida, você é a melhor coisa que eu tenho ❤️</p>
+  </div>
+
+  <div class="card">
+    <img src="foto2.jpg.jpeg" onclick="abrir(this.src)">
+    <p>Obrigada por tudo, meu amor, por toda paciência e amor, eu sou muito grata a você por tudo, quero você pra sempre comigo❤️</p>
+  </div>
+
+  <div class="card">
+    <img src="foto3 .jpg.jpeg" onclick="abrir(this.src)">
+    <p>Você é o amor da minha vida, a mulher da minha, você é tudo pra você, lembre-se sempre o quão perfeita você é, eu te amo muito, eu te amo com todo amor que eu tenho ❤️</p>
+  </div>
+
+</div>
+
+<div class="modal" id="modal" onclick="fechar()">
+  <img id="img">
+</div>
+
+<button onclick="pergunta()">Surpresa 💌</button>
+
+<div class="carta" id="carta">
+  <h2>Para você 💖</h2>
+  <p>Meu amor, não canso de dizer o quanto eu te amo, quero deixar isso sempre explícito da melhor forma, nunca se esqueça disso, você é tudo de melhor que eu tenho. Sou muito grata por ter você comigo, sou muito grata por tudo que você fez e faz por mim, obrigada por tudo, minha princesa, nunca se esqueça o quanto você é perfeita em tudo, eu te amo muito, muito mesmo, amor da minha vida❤️</p>
+</div>
+
+<script>
+let tentativas = 0;
+
+// 🔐 MUDE SUA SENHA AQUI
+var senhaCorreta = "03082025";
+
+// ⏳ MUDE A DATA AQUI
+var dataInicio = new Date("29092024");
+
+function entrar(){
+  var senha = document.getElementById('senha').value;
+  tentativas++;
+
+  if(senha == senhaCorreta){
+    document.getElementById('status').innerHTML = "Acesso permitido 💚";
+
+    setTimeout(function(){
+      document.getElementById('tela').style.display = "none";
+      document.getElementById('musica').play();
+      coracoes();
+      atualizarContador();
+      setInterval(atualizarContador, 1000);
+    },1000);
+
+  } else {
+    document.getElementById('status').innerHTML = "Erro ("+tentativas+"/3)";
+
+    if(tentativas >= 3){
+      document.querySelector("button").disabled = true;
+    }
+  }
+}
+
+function atualizarContador(){
+  var agora = new Date();
+  var diff = agora - dataInicio;
+
+  var dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+  var horas = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  var minutos = Math.floor((diff / (1000 * 60)) % 60);
+  var segundos = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("contador").innerHTML =
+    "Estamos juntos há " + dias + " dias, " +
+    horas + "h " + minutos + "m " + segundos + "s 💖";
+}
+
+function abrir(src){
+  document.getElementById('modal').style.display = "flex";
+  document.getElementById('img').src = src;
+}
+
+function fechar(){
+  document.getElementById('modal').style.display = "none";
+}
+
+function pergunta(){
+  var r = prompt("Qual a data de vocês?");
+  if(r == "29092024"){
+    document.getElementById('carta').style.display = "block";
+  } else {
+    alert("Errou 😢");
+  }
+}
+
+function coracoes(){
+  setInterval(function(){
+    var c = document.createElement("div");
+    c.innerHTML = "❤️";
+    c.className = "coracao";
+    c.style.left = Math.random()*100+"vw";
+    c.style.fontSize = (Math.random()*20+10)+"px";
+    document.body.appendChild(c);
+
+    setTimeout(function(){
+      c.remove();
+    },5000);
+
+  },300);
+}
+</script>
+
+</body>
+</html>
